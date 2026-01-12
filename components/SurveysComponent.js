@@ -17,6 +17,7 @@ import {
 import { Delete, Edit } from '@mui/icons-material';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { useRouter } from 'next/navigation';
+import { canEditSurvey } from '@/lib/permissions';
 
 const SurveyTable = ({ data, user, deleteSurvey, updateSurvey, createSurvey }) => {
   const router = useRouter();
@@ -34,7 +35,7 @@ const SurveyTable = ({ data, user, deleteSurvey, updateSurvey, createSurvey }) =
   };
 
   const handleSaveRowEdits = ({ exitEditingMode, row, values }) => {
-    if (!Object.keys(validationErrors).length) {
+    if (!Object.keys(validationErrors).length && canEditSurvey) {
       tableData[row.index] = values;
       updateSurvey(values);
       exitEditingMode();
